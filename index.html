@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Hotel de Deysi 💝</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <title>Deysi Hotel 💝</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Dancing+Script:wght@600&family=Creepster&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -94,32 +94,97 @@
 
     #canvas-container.visible { opacity: 1; }
 
+    /* 🌟 CARTEL ESTILO HAZBIN HOTEL (2 FILAS) 🌟 */
     .title-container {
       position: absolute;
-      top: 15px;
+      top: 10px;
       left: 0; width: 100%;
       text-align: center;
       z-index: 10;
       pointer-events: none;
-      text-shadow: 0 0 10px #ff003c, 0 0 20px #ff003c, 0 0 40px #ff003c;
       opacity: 0;
       transition: opacity 2s ease-in-out;
     }
 
     .title-container.visible { opacity: 1; }
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      color: #ffd700;
-      letter-spacing: 2px;
+    /* Estructura del letrero */
+    .signboard {
+      display: inline-block;
+      position: relative;
+      padding: 15px 40px;
+      background: #1a0508; 
+      border: 3px solid #4a0e1b;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(0,0,0,0.9);
+      transform: perspective(500px) rotateX(5deg);
+      text-align: center;
+    }
+
+    /* Letras de Neón */
+    .neon-text {
+      font-family: 'Creepster', cursive; 
+      font-size: 3.5rem;
+      color: #fff;
+      line-height: 1;
       margin-bottom: 5px;
     }
+
+    .neon-text div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Letras individuales para el parpadeo */
+    .neon-text span {
+      display: inline-block;
+      color: #ffd700;
+      text-shadow: 
+        0 0 5px #ffd700,
+        0 0 10px #ffd700,
+        0 0 20px #ff9a9e,
+        0 0 40px #ff003c,
+        0 0 80px #ff003c;
+      animation: parpadeo 2s infinite alternate;
+    }
+
+    /* Animación de parpadeo (luces malogradas) */
+    @keyframes parpadeo {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 
+          0 0 5px #ffd700,
+          0 0 10px #ffd700,
+          0 0 20px #ff9a9e,
+          0 0 40px #ff003c,
+          0 0 80px #ff003c;
+      }
+      20%, 24%, 55% {
+        opacity: 0.6;
+        text-shadow: none;
+      }
+    }
+
+    /* Retrasos para que no parpadeen todas a la vez */
+    .neon-text span:nth-child(1) { animation-delay: 0s; }
+    .neon-text span:nth-child(2) { animation-delay: 0.2s; }
+    .neon-text span:nth-child(3) { animation-delay: 0.5s; }
+    .neon-text span:nth-child(4) { animation-delay: 0.1s; }
+    .neon-text span:nth-child(5) { animation-delay: 0.7s; }
+    .neon-text span:nth-child(6) { animation-delay: 0.3s; }
+    .neon-text span:nth-child(7) { animation-delay: 0.8s; }
+    .neon-text span:nth-child(8) { animation-delay: 0.4s; }
+    .neon-text span:nth-child(9) { animation-delay: 0.6s; }
+    .neon-text span:nth-child(10) { animation-delay: 0.9s; }
 
     .subtitle {
       font-family: 'Dancing Script', cursive;
       font-size: 1.1rem;
       color: #ffb3c6;
+      margin-top: 5px;
+      text-shadow: 0 0 10px #ff003c;
     }
 
     .instruccion {
@@ -214,9 +279,15 @@
     </div>
   </div>
 
+  <!-- 🌟 CARTEL DE NEÓN CON EL NOMBRE (2 FILAS) 🌟 -->
   <div class="title-container" id="title-container">
-    <h1>El Hotel de Deysi</h1>
-    <div class="subtitle">Un día, una habitación. Del 1 al 24 de diciembre.</div>
+    <div class="signboard">
+      <div class="neon-text">
+        <div><span>D</span><span>e</span><span>y</span><span>s</span><span>i</span></div>
+        <div><span>H</span><span>o</span><span>t</span><span>e</span><span>l</span></div>
+      </div>
+      <div class="subtitle">Un día, una habitación. Del 1 al 24 de diciembre.</div>
+    </div>
   </div>
 
   <div class="instruccion" id="instruccion">Elige una puerta y el gatito irá por ti ✨</div>
@@ -246,53 +317,11 @@
 
     const sorpresas = {
       1: { titulo: "Habitación 1 💌", texto: "Hola mi amor. Bienvenida a tu calendario. Eres lo mejor que me ha pasado este año. Gracias por existir. 💖" },
-      2: { 
-        titulo: "Habitación 2 📸", 
-        texto: "Deysi, me gustas mucho, te quiero mucho, perdón si a veces la malogro y perdón cuando me falla el oído jajaja, el punto es que te quiero recordar que eres la mujer más importante para mí y por eso mismo no te quiero perder nunca. Te amo mucho mucho. 💕", 
-        imagen: "foto.jpg" 
-      },
-      3: { 
-        titulo: "Habitación 3 🎶", 
-        texto: "Hoy ya es un poco tarde cuando estoy haciendo el día 3 jajaja, son las 00:42 cuando lo hago, pero bueno, para este día tenía planeado recordarte aquel día que nos fuimos al karaoke de Miraflores y cantamos esta canción, me gustó mucho ese momento porque te vi cantar dejándolo todo, también nos fuimos al cine y encontramos a Spiderman bamba, comimos pizza en el carro camino a casa jajajaja, son cosas que me gustan recordar y bueno recordarte aquel día creo que es algo bueno para el día 3", 
-        enlace: "https://open.spotify.com/intl-es/track/0pqnGHJpmpxLKifKRmU6WP?si=cad67b06dfec4914", 
-        textoEnlace: "Escúchalo completo y recuerda ese momento princesa, para ir a la canción presiona acá jajaj" 
-      },
-      4: { 
-        titulo: "Habitación 4 👆", 
-        texto: `
-          <div id="juego-texto" style="font-size: 1.3rem; font-weight: bold; color: #ff003c; cursor: pointer; padding: 20px; border: 2px dashed #ff003c; border-radius: 15px; background: #2a0b12; text-align: center; transition: transform 0.1s;">
-            Toca aquí... 👆
-          </div>
-        ` 
-      },
+      2: { titulo: "Habitación 2 📸", texto: "Deysi, me gustas mucho, te quiero mucho, perdón si a veces la malogro y perdón cuando me falla el oído jajaja, el punto es que te quiero recordar que eres la mujer más importante para mí y por eso mismo no te quiero perder nunca. Te amo mucho mucho. 💕", imagen: "foto.jpg" },
+      3: { titulo: "Habitación 3 🎶", texto: "Hoy ya es un poco tarde cuando estoy haciendo el día 3 jajaja, son las 00:42 cuando lo hago, pero bueno, para este día tenía planeado recordarte aquel día que nos fuimos al karaoke de Miraflores y cantamos esta canción, me gustó mucho ese momento porque te vi cantar dejándolo todo, también nos fuimos al cine y encontramos a Spiderman bamba, comimos pizza en el carro camino a casa jajajaja, son cosas que me gustan recordar y bueno recordarte aquel día creo que es algo bueno para el día 3", enlace: "https://open.spotify.com/intl-es/track/0pqnGHJpmpxLKifKRmU6WP?si=cad67b06dfec4914", textoEnlace: "Escúchalo completo y recuerda ese momento princesa, para ir a la canción presiona acá jajaj" },
+      4: { titulo: "Habitación 4 👆", texto: `<div id="juego-texto" style="font-size: 1.3rem; font-weight: bold; color: #ff003c; cursor: pointer; padding: 20px; border: 2px dashed #ff003c; border-radius: 15px; background: #2a0b12; text-align: center; transition: transform 0.1s;">Toca aquí... 👆</div>` },
       5: { titulo: "Habitación 5 🌸", texto: "Tienes una sonrisa que ilumina hasta mis días más grises. ✨" },
-      6: { 
-        titulo: "Habitación 6 🥟", 
-        texto: `
-          <div style="text-align: center; padding: 10px;">
-            <p id="instruccion-galleta" style="color: #d4af37; font-weight: bold; margin-bottom: 15px;">Toca el wantán 3 veces para abrirlo 👇</p>
-            
-            <!-- El Wantán -->
-            <div id="galleta-click" 
-                 style="cursor: pointer; transition: transform 0.1s; user-select: none; display: inline-block;"
-                 onclick="romperGalleta()">
-              <img src="wantan.webp" alt="Wantán" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 3px solid #d4af37;">
-            </div>
-            
-            <!-- El mensaje oculto -->
-            <div id="mensaje-fortuna" style="display: none; background: #2a0b12; border: 3px double #d4af37; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 15px; animation: pop 0.5s ease;">
-              <h3 style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #d4af37; margin-bottom: 10px;">Decreto de Amor</h3>
-              <p style="font-family: 'Georgia', serif; font-size: 0.95rem; color: #f5e6e8; line-height: 1.6;">
-                Yo, Jair, declaro en este día 6 de diciembre que:<br><br>
-                Eres la mujer más hermosa que han visto mis ojos.<br>
-                Me encanta tu risa y tu forma de ser.<br>
-                Y tengo prohibido dejarte de amar.<br><br>
-                <b>Firmado: Tu novio que te ama. 💖</b>
-              </p>
-            </div>
-          </div>
-        ` 
-      },
+      6: { titulo: "Habitación 6 🥟", texto: `<div style="text-align: center; padding: 10px;"><p id="instruccion-galleta" style="color: #d4af37; font-weight: bold; margin-bottom: 15px;">Toca el wantán 3 veces para abrirlo 👇</p><div id="galleta-click" style="cursor: pointer; transition: transform 0.1s; user-select: none; display: inline-block;" onclick="romperGalleta()"><img src="wantan.webp" alt="Wantán" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 3px solid #d4af37;"></div><div id="mensaje-fortuna" style="display: none; background: #2a0b12; border: 3px double #d4af37; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 15px; animation: pop 0.5s ease;"><h3 style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #d4af37; margin-bottom: 10px;">Decreto de Amor</h3><p style="font-family: 'Georgia', serif; font-size: 0.95rem; color: #f5e6e8; line-height: 1.6;">Yo, Jair, declaro en este día 6 de diciembre que:<br><br>Eres la mujer más hermosa que han visto mis ojos.<br>Me encanta tu risa y tu forma de ser.<br>Y tengo prohibido dejarte de amar.<br><br><b>Firmado: Tu novio que te ama. 💖</b></p></div></div>` },
       7:  { titulo: "Habitación 7 🎁", texto: "Cada día a tu lado es un regalo." },
       8:  { titulo: "Habitación 8 ☕", texto: "Contigo hasta un café frío sabe rico." },
       9:  { titulo: "Habitación 9 🌙", texto: "Pienso en ti antes de dormir." },
@@ -324,9 +353,10 @@
     scene.background = new THREE.Color(0x110508); 
     scene.fog = new THREE.FogExp2(0x110508, 0.02);
 
+    // 🔧 AJUSTE DE CÁMARA: Bajamos el centro un poco para que el cartel no se superponga
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 4.5, 18); 
-    camera.lookAt(0, 4.5, 0);
+    camera.position.set(0, 4.0, 20); 
+    camera.lookAt(0, 2.5, 0); // Miramos más abajo para empujar el edificio hacia abajo en la pantalla
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
