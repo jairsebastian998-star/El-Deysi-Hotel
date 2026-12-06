@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Hotel de Deysi 💝</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #110508;
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* 🌸 INTRO ESTILO SIMPSONS (NIEBLA ROSADA) 🌸 */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(180deg, #ff9a9e 0%, #fecfef 50%, #fbc2eb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 2s ease-in-out, visibility 2s;
+      pointer-events: none;
+    }
+
+    #intro-overlay::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%);
+      animation: fogDisipate 4s ease-out forwards;
+    }
+
+    @keyframes fogDisipate {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      animation: floatUp 4s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(50px); opacity: 0; }
+      30% { transform: translateY(0); opacity: 1; }
+      80% { transform: translateY(-20px); opacity: 1; }
+      100% { transform: translateY(-100px); opacity: 0; }
+    }
+
+    .intro-emojis {
+      font-size: 6rem;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 20px rgba(255,255,255,0.8));
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .intro-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: #fff;
+      text-shadow: 0 0 15px #ff4d6d, 0 0 30px #ff4d6d;
+      margin-top: 20px;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* 🏨 RESTO DEL HOTEL */
+    #canvas-container {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    #canvas-container.visible { opacity: 1; }
+
+    .title-container {
+      position: absolute;
+      top: 15px;
+      left: 0; width: 100%;
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      text-shadow: 0 0 10px #ff003c, 0 0 20px #ff003c, 0 0 40px #ff003c;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .title-container.visible { opacity: 1; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #ffd700;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: #ffb3c6;
+    }
+
+    .instruccion {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      color: #ffd700;
+      font-size: 1rem;
+      z-index: 10;
+      pointer-events: none;
+      animation: pulse 2s infinite;
+      text-shadow: 0 0 5px #000;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .instruccion.visible { opacity: 1; }
+
+    @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(20, 5, 10, 0.9);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      backdrop-filter: blur(8px);
+      pointer-events: auto; 
+    }
+    
+    .modal.show { display: flex; opacity: 1; }
+
+    .modal-content {
+      background: #2a0b12; 
+      color: #f5e6e8;
+      border-radius: 10px;
+      padding: 30px 20px;
+      max-width: 400px;
+      width: 100%;
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+      transform: scale(0.8) translateY(50px);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid #d4af37; 
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(255, 0, 60, 0.2);
+    }
+
+    .modal.show .modal-content { transform: scale(1) translateY(0); }
+
+    .close {
+      position: absolute; top: 10px; right: 15px;
+      font-size: 1.8rem; cursor: pointer; color: #ff003c;
+      transition: 0.2s;
+    }
+    .close:hover { transform: scale(1.2) rotate(90deg); color: #fff; }
+
+    #modal-title { 
+      color: #d4af37; 
+      margin-bottom: 15px; 
+      font-family: 'Playfair Display', serif; 
+      font-size: 1.8rem;
+      border-bottom: 1px solid #d4af37;
+      padding-bottom: 10px;
+      text-align: center;
+    }
+    #modal-body { line-height: 1.6; font-size: 1rem; font-family: sans-serif; }
+    #modal-body img { max-width: 100%; border-radius: 5px; margin-top: 15px; border: 2px solid #d4af37; }
+    
+    .btn-link {
+      display: block; margin: 15px auto 0; padding: 10px 20px;
+      background: #ff003c; color: #fff; text-decoration: none;
+      border-radius: 5px; font-weight: bold; transition: 0.2s;
+      font-family: 'Playfair Display', serif; text-align: center; width: fit-content;
+    }
+    .btn-link:hover { background: #d4af37; color: #000; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <!-- INTRO NIEBLA ROSADA -->
+  <div id="intro-overlay">
+    <div class="intro-content">
+      <div class="intro-emojis">❤️🍑</div>
+      <div class="intro-text">Bienvenida a mi corazón, Deysi</div>
+    </div>
+  </div>
+
+  <div class="title-container" id="title-container">
+    <h1>El Hotel de Deysi</h1>
+    <div class="subtitle">Un día, una habitación. Del 1 al 24 de diciembre.</div>
+  </div>
+
+  <div class="instruccion" id="instruccion">Elige una puerta y el gatito irá por ti ✨</div>
+
+  <div id="canvas-container"></div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" id="close">&times;</span>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    // 🌸 CONTROL DE LA INTRO
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('intro-overlay').classList.add('hidden');
+        document.getElementById('canvas-container').classList.add('visible');
+        document.getElementById('title-container').classList.add('visible');
+        document.getElementById('instruccion').classList.add('visible');
+      }, 4000); 
+    });
+
+    const sorpresas = {
+      1: { titulo: "Habitación 1 💌", texto: "Hola mi amor. Bienvenida a tu calendario. Eres lo mejor que me ha pasado este año. Gracias por existir. 💖" },
+      2: { 
+        titulo: "Habitación 2 📸", 
+        texto: "Deysi, me gustas mucho, te quiero mucho, perdón si a veces la malogro y perdón cuando me falla el oído jajaja, el punto es que te quiero recordar que eres la mujer más importante para mí y por eso mismo no te quiero perder nunca. Te amo mucho mucho. 💕", 
+        imagen: "foto.jpg" 
+      },
+      3: { 
+        titulo: "Habitación 3 🎶", 
+        texto: "Hoy ya es un poco tarde cuando estoy haciendo el día 3 jajaja, son las 00:42 cuando lo hago, pero bueno, para este día tenía planeado recordarte aquel día que nos fuimos al karaoke de Miraflores y cantamos esta canción, me gustó mucho ese momento porque te vi cantar dejándolo todo, también nos fuimos al cine y encontramos a Spiderman bamba, comimos pizza en el carro camino a casa jajajaja, son cosas que me gustan recordar y bueno recordarte aquel día creo que es algo bueno para el día 3", 
+        enlace: "https://open.spotify.com/intl-es/track/0pqnGHJpmpxLKifKRmU6WP?si=cad67b06dfec4914", 
+        textoEnlace: "Escúchalo completo y recuerda ese momento princesa, para ir a la canción presiona acá jajaj" 
+      },
+      4: { 
+        titulo: "Habitación 4 👆", 
+        texto: `
+          <div id="juego-texto" style="font-size: 1.3rem; font-weight: bold; color: #ff003c; cursor: pointer; padding: 20px; border: 2px dashed #ff003c; border-radius: 15px; background: #2a0b12; text-align: center; transition: transform 0.1s;">
+            Toca aquí... 👆
+          </div>
+        ` 
+      },
+      5: { titulo: "Habitación 5 🌸", texto: "Tienes una sonrisa que ilumina hasta mis días más grises. ✨" },
+      6: { 
+        titulo: "Habitación 6 🥟", 
+        texto: `
+          <div style="text-align: center; padding: 10px;">
+            <p id="instruccion-galleta" style="color: #d4af37; font-weight: bold; margin-bottom: 15px;">Toca el wantán 3 veces para abrirlo 👇</p>
+            
+            <!-- El Wantán -->
+            <div id="galleta-click" 
+                 style="cursor: pointer; transition: transform 0.1s; user-select: none; display: inline-block;"
+                 onclick="romperGalleta()">
+              <img src="wantan.webp" alt="Wantán" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 3px solid #d4af37;">
+            </div>
+            
+            <!-- El mensaje oculto -->
+            <div id="mensaje-fortuna" style="display: none; background: #2a0b12; border: 3px double #d4af37; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 15px; animation: pop 0.5s ease;">
+              <h3 style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #d4af37; margin-bottom: 10px;">Decreto de Amor</h3>
+              <p style="font-family: 'Georgia', serif; font-size: 0.95rem; color: #f5e6e8; line-height: 1.6;">
+                Yo, Jair, declaro en este día 6 de diciembre que:<br><br>
+                Eres la mujer más hermosa que han visto mis ojos.<br>
+                Me encanta tu risa y tu forma de ser.<br>
+                Y tengo prohibido dejarte de amar.<br><br>
+                <b>Firmado: Tu novio que te ama. 💖</b>
+              </p>
+            </div>
+          </div>
+        ` 
+      },
+      7:  { titulo: "Habitación 7 🎁", texto: "Cada día a tu lado es un regalo." },
+      8:  { titulo: "Habitación 8 ☕", texto: "Contigo hasta un café frío sabe rico." },
+      9:  { titulo: "Habitación 9 🌙", texto: "Pienso en ti antes de dormir." },
+      10: { titulo: "Habitación 10 💫", texto: "Pediría más días a tu lado." },
+      11: { titulo: "Habitación 11 🧸", texto: "Eres mi lugar favorito en el mundo." },
+      12: { titulo: "Habitación 12 🎈", texto: "Recuerda lo mucho que vales." },
+      13: { titulo: "Habitación 13 🍫", texto: "Si fueras un dulce serías mi favorito." },
+      14: { titulo: "Habitación 14 🌹", texto: "14 razones más para amarte." },
+      15: { titulo: "Habitación 15 🎬", texto: "Mi película favorita es contigo." },
+      16: { titulo: "Habitación 16 🎧", texto: "Cada canción me recuerda a ti." },
+      17: { titulo: "Habitación 17 🌮", texto: "Te llevaré a comer lo que te gusta." },
+      18: { titulo: "Habitación 18 🐣", texto: "Eres mi persona favorita." },
+      19: { titulo: "Habitación 19 🎨", texto: "Si dibujara la perfección, te dibujaría a ti." },
+      20: { titulo: "Habitación 20 ❄️", texto: "Contigo siempre es verano." },
+      21: { titulo: "Habitación 21 🎁", texto: "Mi regalo favorito ya lo tengo: tú." },
+      22: { titulo: "Habitación 22 ✨", texto: "Gracias por este año." },
+      23: { titulo: "Habitación 23 🕯️", texto: "Mañana es Nochebuena." },
+      24: { titulo: "Habitación 24 ❤️", texto: "¡Feliz Nochebuena, Deysi! Te amo muchísimo. 💘" }
+    };
+
+    const ANIO = new Date().getFullYear();
+    const abiertas = JSON.parse(localStorage.getItem("abiertas") || "[]");
+    const hoy = new Date();
+    hoy.setHours(0,0,0,0);
+
+    // 🎮 THREE.JS
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x110508); 
+    scene.fog = new THREE.FogExp2(0x110508, 0.02);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 4.5, 18); 
+    camera.lookAt(0, 4.5, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // 💡 ILUMINACIÓN
+    const ambientLight = new THREE.AmbientLight(0xffe4e1, 0.7); 
+    scene.add(ambientLight);
+
+    const spotLight = new THREE.SpotLight(0xffd700, 1.5);
+    spotLight.position.set(0, 15, 15);
+    spotLight.castShadow = true;
+    scene.add(spotLight);
+
+    // 🏨 FONDO
+    function createDiamondTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 128; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#1a0508'; ctx.fillRect(0, 0, 128, 128);
+      ctx.strokeStyle = '#4a0e1b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(64, 0); ctx.lineTo(128, 64); ctx.lineTo(64, 128); ctx.lineTo(0, 64); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = '#d4af37'; ctx.beginPath(); ctx.arc(64, 64, 3, 0, Math.PI * 2); ctx.fill();
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.wrapS = THREE.RepeatWrapping; texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(6, 6);
+      return texture;
+    }
+
+    const bgGeo = new THREE.PlaneGeometry(50, 50);
+    const bgMat = new THREE.MeshStandardMaterial({ map: createDiamondTexture(), roughness: 0.9 });
+    const bgWall = new THREE.Mesh(bgGeo, bgMat);
+    bgWall.position.z = -5;
+    scene.add(bgWall);
+
+    // 🚪 PUERTAS Y ESTRUCTURA
+    const doors = [];
+    const doorMaterials = [];
+
+    function createNumberTexture(number, color) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 128; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 128, 128);
+      ctx.font = 'bold 85px "Playfair Display", serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = color; ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 8;
+      ctx.fillText(number, 64, 64);
+      return new THREE.CanvasTexture(canvas);
+    }
+
+    const doorWidth = 1.3;
+    const doorHeight = 1.8;
+    const gapX = 0.3;
+    const gapY = 1.2; 
+
+    for (let i = 1; i <= 24; i++) {
+      const col = (i - 1) % 6; 
+      const row = Math.floor((i - 1) / 6); 
+      
+      const posX = (col - 2.5) * (doorWidth + gapX); 
+      const posY = 1.5 + row * (doorHeight + gapY); 
+
+      const doorGroup = new THREE.Group();
+      doorGroup.position.set(posX, posY, 0);
+
+      const frameGeo = new THREE.BoxGeometry(doorWidth + 0.2, doorHeight + 0.2, 0.2);
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.8, roughness: 0.2, emissive: 0x221100 }); 
+      const frame = new THREE.Mesh(frameGeo, frameMat);
+      frame.castShadow = true; frame.receiveShadow = true;
+      doorGroup.add(frame);
+
+      const lightMat = new THREE.MeshBasicMaterial({ color: 0xffebb3 }); 
+      const innerLight = new THREE.Mesh(new THREE.PlaneGeometry(doorWidth, doorHeight), lightMat);
+      innerLight.position.z = 0.05;
+      doorGroup.add(innerLight);
+
+      const doorGeo = new THREE.BoxGeometry(doorWidth, doorHeight, 0.1);
+      const doorMat = new THREE.MeshStandardMaterial({ color: 0xb3122e, emissive: 0x330000, roughness: 0.4 });
+      const doorMesh = new THREE.Mesh(doorGeo, doorMat);
+      doorMesh.position.z = 0.1;
+      doorMesh.castShadow = true;
+      doorMesh.geometry.translate(doorWidth / 2, 0, 0);
+      doorMesh.position.x = -doorWidth / 2; 
+      doorGroup.add(doorMesh);
+      
+      doorMaterials.push(doorMat); 
+
+      const numTex = createNumberTexture(i, '#ffd700');
+      const numMat = new THREE.MeshBasicMaterial({ map: numTex, transparent: true });
+      const numberMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), numMat);
+      numberMesh.position.set(0, 0.2, 0.16);
+      doorGroup.add(numberMesh);
+
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 16), new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.9, roughness: 0.1 }));
+      knob.position.set(0.4, -0.2, 0.16);
+      doorGroup.add(knob);
+
+      doorGroup.userData = { id: i, isOpen: false, isLocked: false, numMesh: numberMesh, doorMesh: doorMesh };
+      
+      const fechaCasilla = new Date(ANIO, 11, i); 
+      // PARA PROBAR HOY: new Date(ANIO, 10, 1)
+      
+      if (fechaCasilla > hoy) {
+        doorGroup.userData.isLocked = true;
+        doorMat.color.setHex(0x442222); doorMat.emissive.setHex(0x000000); 
+        frameMat.color.setHex(0x665522); frameMat.emissive.setHex(0x000000);
+        numberMesh.material.map = createNumberTexture(i, '#666666');
+      } else if (abiertas.includes(i)) {
+        doorGroup.userData.isOpen = true;
+        doorMat.color.setHex(0x1b5e20); doorMat.emissive.setHex(0x0a2a10); 
+        frameMat.color.setHex(0x4caf50); 
+        numberMesh.material.map = createNumberTexture(i, '#ffffff');
+      }
+
+      doors.push(doorGroup);
+      scene.add(doorGroup);
+    }
+
+    // 🪵 PASILLOS Y ESCALERAS
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0x3a1a0e, roughness: 0.8 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.8, roughness: 0.2 });
+
+    for (let row = 0; row < 4; row++) {
+      const y = 1.5 + row * (doorHeight + gapY) - (doorHeight / 2) - 0.1;
+      const platformGeo = new THREE.BoxGeometry(10.5, 0.2, 1.5);
+      const platform = new THREE.Mesh(platformGeo, woodMat);
+      platform.position.set(0, y, 0.6);
+      platform.receiveShadow = true;
+      scene.add(platform);
+
+      const trimGeo = new THREE.BoxGeometry(10.5, 0.05, 0.1);
+      const trim = new THREE.Mesh(trimGeo, goldMat);
+      trim.position.set(0, y + 0.12, 1.35);
+      scene.add(trim);
+    }
+
+    const stairsGeo = new THREE.BoxGeometry(1.2, 0.2, 0.8);
+    for (let row = 0; row < 3; row++) {
+      const startY = 1.5 + row * (doorHeight + gapY) - (doorHeight / 2);
+      const endY = 1.5 + (row + 1) * (doorHeight + gapY) - (doorHeight / 2);
+      const steps = 4;
+      for (let s = 0; s < steps; s++) {
+        const stepL = new THREE.Mesh(stairsGeo, woodMat);
+        stepL.position.set(-4.8, startY + (s * (endY - startY) / steps) + 0.1, 0.6 + (s * 0.25));
+        stepL.receiveShadow = true;
+        scene.add(stepL);
+        
+        const stepR = new THREE.Mesh(stairsGeo, woodMat);
+        stepR.position.set(4.8, startY + (s * (endY - startY) / steps) + 0.1, 0.6 + (s * 0.25));
+        stepR.receiveShadow = true;
+        scene.add(stepR);
+      }
+    }
+
+    // 🐈 EL GATITO
+    const catGroup = new THREE.Group();
+    const catMat = new THREE.MeshStandardMaterial({ color: 0xff8c00 });
+    const catBody = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.4, 0.2), catMat);
+    catBody.position.y = 0.2;
+    catGroup.add(catBody);
+    const catHead = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), catMat);
+    catHead.position.y = 0.5;
+    catGroup.add(catHead);
+    const earGeo = new THREE.ConeGeometry(0.06, 0.15, 4);
+    const earL = new THREE.Mesh(earGeo, catMat);
+    earL.position.set(-0.12, 0.65, 0); earL.rotation.z = 0.2;
+    catGroup.add(earL);
+    const earR = new THREE.Mesh(earGeo, catMat);
+    earR.position.set(0.12, 0.65, 0); earR.rotation.z = -0.2;
+    catGroup.add(earR);
+    const pawGroup = new THREE.Group();
+    pawGroup.position.set(0.2, 0.3, 0.15);
+    const paw = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.15, 0.08), catMat);
+    paw.position.y = 0.075;
+    pawGroup.add(paw);
+    catGroup.add(pawGroup);
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3), catMat);
+    tail.position.set(0, 0.2, -0.15); tail.rotation.x = 0.5;
+    catGroup.add(tail);
+
+    catGroup.visible = false; 
+    scene.add(catGroup);
+
+    function createTextSprite(message) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256; canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.font = 'bold 60px "Dancing Script", cursive';
+      ctx.fillStyle = '#ffd700';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(message, 128, 64);
+      
+      const texture = new THREE.CanvasTexture(canvas);
+      const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+      const sprite = new THREE.Sprite(spriteMat);
+      sprite.scale.set(1.5, 0.75, 1);
+      return sprite;
+    }
+    const tocTocSprite = createTextSprite("¡Toc, toc!");
+    tocTocSprite.visible = false;
+    scene.add(tocTocSprite);
+
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    
+    let isAnimating = false;
+    let currentDoorTarget = null;
+    let waypoints = [];
+    let targetIndex = 0;
+    let state = 'idle'; 
+    let knockTimer = 0;
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const closeBtn = document.getElementById("close");
+
+    window.addEventListener('click', (event) => {
+      if (modal.classList.contains('show') || isAnimating) return;
+
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+      raycaster.setFromCamera(mouse, camera);
+      const intersects = raycaster.intersectObjects(doors, true);
+
+      if (intersects.length > 0) {
+        let clickedObj = intersects[0].object;
+        while (clickedObj.parent && !clickedObj.userData.id) {
+          clickedObj = clickedObj.parent;
+        }
+
+        if (clickedObj.userData.id) {
+          const id = clickedObj.userData.id;
+          
+          if (clickedObj.userData.isLocked) {
+            alert("¡Todavía no es este día! Vuelve el " + id + " de diciembre 😉");
+            return;
+          }
+
+          isAnimating = true;
+          currentDoorTarget = clickedObj;
+          state = 'walking';
+          
+          catGroup.visible = true;
+          catGroup.position.set(0, -1, 3); 
+          
+          const doorX = clickedObj.position.x;
+          const doorY = clickedObj.position.y;
+          const doorRow = Math.floor((id - 1) / 6); 
+          const stairsX = doorX < 0 ? -4.8 : 4.8;
+          
+          waypoints = [];
+          waypoints.push(new THREE.Vector3(stairsX, -0.8, 1.5)); 
+          
+          for (let r = 0; r <= doorRow; r++) {
+             const stepY = 1.5 + r * (doorHeight + gapY) - (doorHeight / 2);
+             waypoints.push(new THREE.Vector3(stairsX, stepY, 1.5));
+          }
+          
+          waypoints.push(new THREE.Vector3(doorX, doorY - (doorHeight / 2), 1.2));
+          
+          targetIndex = 0;
+        }
+      }
+    });
+
+    let time = 0;
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      time += 0.05;
+      const delta = clock.getDelta();
+
+      doorMaterials.forEach((mat, index) => {
+        const door = doors[index];
+        if (!door.userData.isLocked) {
+          const intensity = 0.15 + Math.sin(time + index) * 0.1;
+          mat.emissive.setRGB(door.userData.isOpen ? 0.05 : intensity, door.userData.isOpen ? intensity : 0, 0.1);
+        }
+      });
+
+      if (isAnimating) {
+        if (state === 'walking') {
+          if (targetIndex < waypoints.length) {
+            const targetPos = waypoints[targetIndex];
+            const dir = new THREE.Vector3().subVectors(targetPos, catGroup.position);
+            const dist = dir.length();
+            
+            if (dist > 0.1) {
+              dir.normalize();
+              catGroup.position.add(dir.multiplyScalar(6 * delta)); 
+              catGroup.position.y += Math.abs(Math.sin(time * 15)) * 0.05; 
+            } else {
+              targetIndex++;
+            }
+          } else {
+            state = 'knocking';
+            knockTimer = 0;
+            tocTocSprite.position.copy(catGroup.position);
+            tocTocSprite.position.y += 1.2;
+            tocTocSprite.position.x += (catGroup.position.x < 0 ? 0.5 : -0.5);
+            tocTocSprite.visible = true;
+          }
+        } 
+        else if (state === 'knocking') {
+          knockTimer += delta;
+          pawGroup.rotation.x = Math.sin(knockTimer * 20) * 0.8;
+          
+          if (knockTimer > 1.5) {
+            tocTocSprite.visible = false;
+            pawGroup.rotation.x = 0;
+            state = 'opening';
+            
+            const doorMesh = currentDoorTarget.userData.doorMesh;
+            let doorOpenProgress = 0;
+            
+            const openInterval = setInterval(() => {
+              doorOpenProgress += 0.05;
+              doorMesh.rotation.y = -doorOpenProgress * (Math.PI / 2); 
+              
+              if (doorOpenProgress >= 1) {
+                clearInterval(openInterval);
+                
+                catGroup.visible = false;
+                mostrarSorpresa(currentDoorTarget.userData.id);
+                
+                const id = currentDoorTarget.userData.id;
+                if (!abiertas.includes(id)) {
+                  abiertas.push(id);
+                  localStorage.setItem("abiertas", JSON.stringify(abiertas));
+                  currentDoorTarget.userData.isOpen = true;
+                  currentDoorTarget.children[1].material.color.setHex(0x1b5e20);
+                  currentDoorTarget.children[1].material.emissive.setHex(0x0a2a10);
+                  currentDoorTarget.children[0].material.color.setHex(0x4caf50);
+                  currentDoorTarget.userData.numMesh.material.map = createNumberTexture(id, '#ffffff');
+                }
+                isAnimating = false;
+                state = 'idle';
+              }
+            }, 30);
+          }
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function mostrarSorpresa(dia) {
+      const s = sorpresas[dia] || { titulo: `Habitación ${dia}`, texto: "Sorpresa sorpresa... 💝" };
+      modalTitle.textContent = s.titulo;
+
+      let contenidoHTML = `<p>${s.texto}</p>`;
+      if (s.imagen) contenidoHTML += `<img src="${s.imagen}" alt="Recuerdo">`;
+      if (s.enlace) {
+        const textoBoton = s.textoEnlace || "Abrir enlace";
+        contenidoHTML += `<a href="${s.enlace}" target="_blank" class="btn-link">${textoBoton}</a>`;
+      }
+
+      modalBody.innerHTML = contenidoHTML;
+      modal.classList.add("show");
+
+      if (dia === 4) {
+        let toques = 0;
+        const cajaTexto = document.getElementById("juego-texto");
+        const mensajes = [
+          "Toca aquí... 👆", "Otra porfa", "Sigue tocando...", "Si mami sigue dándole...",
+          "¡Más rápido! 🥵", "No te rindas 🥵...", "Estás muy cerca...", "¡No pares! 🚀",
+          "sigue sigue sigue, esta es la última..", "¡Mentira, faltan más! 😂😂😂😂 jajajaj",
+          "Ahora sí, el último toque...", "¡JAJAJA! Te amo muchísimo 💖💖💖"
+        ];
+        cajaTexto.addEventListener("click", () => {
+          if (toques < 11) {
+            toques++;
+            cajaTexto.textContent = mensajes[toques];
+            cajaTexto.style.transform = "scale(0.95)";
+            setTimeout(() => cajaTexto.style.transform = "scale(1)", 100);
+          }
+        });
+      }
+
+      if (dia === 6) {
+        window.toquesGalleta = 0;
+        window.romperGalleta = function() {
+          window.toquesGalleta++;
+          const galleta = document.getElementById("galleta-click");
+          const instruccion = document.getElementById("instruccion-galleta");
+          const mensaje = document.getElementById("mensaje-fortuna");
+          if (window.toquesGalleta === 1) {
+            instruccion.textContent = "¡Uy! Casi... Toca 2 veces más 👇";
+            galleta.style.transform = "scale(0.8) rotate(-10deg)";
+            setTimeout(() => galleta.style.transform = "scale(1) rotate(0deg)", 100);
+          } else if (window.toquesGalleta === 2) {
+            instruccion.textContent = "¡Solo falta 1 toque! 👇";
+            galleta.style.transform = "scale(0.8) rotate(-10deg)";
+            setTimeout(() => galleta.style.transform = "scale(1) rotate(0deg)", 100);
+          } else if (window.toquesGalleta === 3) {
+            galleta.style.display = "none";
+            instruccion.style.display = "none";
+            mensaje.style.display = "block";
+          }
+        };
+      }
+    }
+
+    closeBtn.onclick = () => modal.classList.remove("show");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("show"); };
+
+  </script>
+</body>
+</html>
