@@ -41,32 +41,23 @@
     .intro-text { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #fff; text-shadow: 0 0 15px #ff4d6d, 0 0 30px #ff4d6d; margin-top: 20px; }
     #intro-overlay.hidden { opacity: 0; visibility: hidden; }
 
-    /* 🎵 BOTÓN DE MÚSICA FLOTANTE */
-    #music-btn {
+    /* 🎵 REPRODUCTOR DE AUDIO NATIVO */
+    #audio-player-container {
       position: fixed;
       top: 20px;
       right: 20px;
       z-index: 1000;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
       background: rgba(42, 11, 18, 0.9);
       border: 2px solid #d4af37;
-      color: #d4af37;
-      font-size: 24px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
-      transition: all 0.3s ease;
-      animation: pulse-music 2s infinite;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
     }
-    #music-btn:hover { transform: scale(1.1); background: #d4af37; color: #2a0b12; }
-    @keyframes pulse-music {
-      0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
-      50% { box-shadow: 0 0 25px rgba(212, 175, 55, 1); }
-      100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+    /* Estilizar el reproductor nativo */
+    audio {
+      width: 250px;
+      height: 35px;
+      outline: none;
     }
 
     /* 🏨 ESCENARIO PRINCIPAL */
@@ -207,14 +198,13 @@
 </head>
 <body>
 
-  <!-- BOTÓN DE MÚSICA -->
-  <button id="music-btn" title="Reproducir música">🎵</button>
-
-  <!-- REPRODUCTOR DE AUDIO (Asegúrate de que el archivo se llame cancion.mp3) -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="cancion.mp3" type="audio/mpeg">
-    Tu navegador no soporta audio.
-  </audio>
+  <!-- REPRODUCTOR DE MÚSICA NATIVO -->
+  <div id="audio-player-container">
+    <audio id="bg-music" controls loop>
+      <source src="cancion.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+  </div>
 
   <div id="intro-overlay">
     <div class="intro-content">
@@ -269,36 +259,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <script>
-    // 🎵 LÓGICA DE LA MÚSICA
-    const musicBtn = document.getElementById('music-btn');
-    const bgMusic = document.getElementById('bg-music');
-
-    // Aseguramos que el navegador cargue el archivo pesado
-    bgMusic.load();
-
-    musicBtn.addEventListener('click', () => {
-      if (bgMusic.paused) {
-        let playPromise = bgMusic.play();
-        
-        if (playPromise !== undefined) {
-          playPromise.then(_ => {
-            // Reproducción iniciada con éxito
-            musicBtn.textContent = '🔇';
-            musicBtn.style.color = '#fff';
-          })
-          .catch(error => {
-            // El navegador bloqueó la reproducción
-            console.log("Error al reproducir:", error);
-            alert("El navegador está bloqueando el audio automático. Intenta darle clic de nuevo al botón.");
-          });
-        }
-      } else {
-        bgMusic.pause();
-        musicBtn.textContent = '🎵';
-        musicBtn.style.color = '#d4af37';
-      }
-    });
-
     // ⏱️ INTRO
     window.addEventListener('load', () => {
       setTimeout(() => {
