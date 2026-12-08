@@ -41,19 +41,23 @@
     .intro-text { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #fff; text-shadow: 0 0 15px #ff4d6d, 0 0 30px #ff4d6d; margin-top: 20px; }
     #intro-overlay.hidden { opacity: 0; visibility: hidden; }
 
-    /* 🎵 REPRODUCTOR DE MÚSICA NATIVO */
-    #audio-player-container {
+    /* 🎵 REPRODUCTOR DE SPOTIFY */
+    #spotify-player-container {
       position: fixed;
       top: 20px;
       right: 20px;
       z-index: 1000;
-      background: rgba(42, 11, 18, 0.9);
-      border: 2px solid #d4af37;
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      overflow: hidden;
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+      border: 2px solid #d4af37;
+      background: #000;
+      width: 320px;
+      height: 80px;
     }
-    audio { width: 250px; height: 35px; outline: none; }
+    @media (max-width: 600px) {
+      #spotify-player-container { width: 280px; height: 80px; }
+    }
 
     /* 🏨 ESCENARIO PRINCIPAL */
     #game-container {
@@ -182,13 +186,9 @@
 </head>
 <body>
 
-  <!-- REPRODUCTOR DE MÚSICA NATIVO -->
-  <div id="audio-player-container">
-    <audio id="bg-music" controls loop>
-      <!-- AQUÍ ESTÁ EL LINK DIRECTO DE INTERNET ARCHIVE -->
-      <source src="https://archive.org/download/vicentico-no-te-apartes-de-mi-mp-3.pm/Vicentico%20-%20No%20te%20apartes%20de%20mi%20%28mp3.pm%29.mp3" type="audio/mpeg">
-      Tu navegador no soporta audio.
-    </audio>
+  <!-- REPRODUCTOR DE SPOTIFY INTEGRADO -->
+  <div id="spotify-player-container">
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/1XKqjErvJYimD94yD3v6ky?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </div>
 
   <div id="intro-overlay">
