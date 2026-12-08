@@ -41,7 +41,7 @@
     .intro-text { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #fff; text-shadow: 0 0 15px #ff4d6d, 0 0 30px #ff4d6d; margin-top: 20px; }
     #intro-overlay.hidden { opacity: 0; visibility: hidden; }
 
-    /* 🎵 REPRODUCTOR DE AUDIO NATIVO */
+    /* 🎵 REPRODUCTOR DE MÚSICA FLOTANTE */
     #audio-player-container {
       position: fixed;
       top: 20px;
@@ -53,7 +53,6 @@
       padding: 10px;
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
     }
-    /* Estilizar el reproductor nativo */
     audio {
       width: 250px;
       height: 35px;
@@ -198,10 +197,11 @@
 </head>
 <body>
 
-  <!-- REPRODUCTOR DE MÚSICA NATIVO -->
+  <!-- REPRODUCTOR DE MÚSICA NATIVO (CON LINK EXTERNO) -->
   <div id="audio-player-container">
     <audio id="bg-music" controls loop>
-      <source src="cancion.mp3" type="audio/mpeg">
+      <!-- Link directo a un MP3 alojado en un servidor de pruebas de audio -->
+      <source src="https://ia801504.us.archive.org/15/items/vicentico-no-te-apartes-de-mi/Vicentico%20-%20No%20te%20apartes%20de%20mi.mp3" type="audio/mpeg">
       Tu navegador no soporta audio.
     </audio>
   </div>
