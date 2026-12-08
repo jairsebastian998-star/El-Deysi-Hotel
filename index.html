@@ -50,7 +50,7 @@
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background: rgba(42, 11, 18, 0.8);
+      background: rgba(42, 11, 18, 0.9);
       border: 2px solid #d4af37;
       color: #d4af37;
       font-size: 24px;
@@ -58,7 +58,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
       transition: all 0.3s ease;
       animation: pulse-music 2s infinite;
     }
@@ -84,10 +84,7 @@
     #game-container.visible { opacity: 1; }
 
     /* ☁️ NUBES */
-    .cloud {
-      position: absolute; background: #fff; border-radius: 50px; filter: blur(4px);
-      opacity: 0.8; box-shadow: 0 5px 15px rgba(255,255,255,0.5);
-    }
+    .cloud { position: absolute; background: #fff; border-radius: 50px; filter: blur(4px); opacity: 0.8; box-shadow: 0 5px 15px rgba(255,255,255,0.5); }
     .cloud::before, .cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
     .c1 { width: 120px; height: 40px; top: 10%; left: 5%; }
     .c1::before { width: 50px; height: 50px; top: -25px; left: 15px; }
@@ -121,10 +118,7 @@
     .tree-far { right: 25%; transform: scale(0.8); opacity: 0.8; bottom: 15%; }
 
     /* 🏨 ESTRUCTURA DEL HOTEL */
-    .hotel-html {
-      position: relative; z-index: 5; display: flex; flex-direction: column;
-      align-items: center; margin-bottom: 50px; 
-    }
+    .hotel-html { position: relative; z-index: 5; display: flex; flex-direction: column; align-items: center; margin-bottom: 50px; }
 
     /* 🏨 CARTEL Y SUS POSTES */
     .signboard-container { position: relative; margin-bottom: 15px; z-index: 10; }
@@ -150,10 +144,7 @@
       position: relative;
     }
 
-    .hotel-grid {
-      display: grid; grid-template-columns: repeat(6, 1fr);
-      gap: 12px; margin-right: 20px; 
-    }
+    .hotel-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-right: 20px; }
 
     /* 🚪 PUERTA */
     .puerta {
@@ -219,9 +210,10 @@
   <!-- BOTÓN DE MÚSICA -->
   <button id="music-btn" title="Reproducir música">🎵</button>
 
-  <!-- AQUÍ ESTÁ TU CANCIÓN -->
-  <audio id="bg-music" loop>
+  <!-- REPRODUCTOR DE AUDIO (Asegúrate de que el archivo se llame cancion.mp3) -->
+  <audio id="bg-music" loop preload="auto">
     <source src="cancion.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
   </audio>
 
   <div id="intro-overlay">
@@ -280,19 +272,31 @@
     // 🎵 LÓGICA DE LA MÚSICA
     const musicBtn = document.getElementById('music-btn');
     const bgMusic = document.getElementById('bg-music');
-    let isPlaying = false;
+
+    // Aseguramos que el navegador cargue el archivo pesado
+    bgMusic.load();
 
     musicBtn.addEventListener('click', () => {
-      if (isPlaying) {
+      if (bgMusic.paused) {
+        let playPromise = bgMusic.play();
+        
+        if (playPromise !== undefined) {
+          playPromise.then(_ => {
+            // Reproducción iniciada con éxito
+            musicBtn.textContent = '🔇';
+            musicBtn.style.color = '#fff';
+          })
+          .catch(error => {
+            // El navegador bloqueó la reproducción
+            console.log("Error al reproducir:", error);
+            alert("El navegador está bloqueando el audio automático. Intenta darle clic de nuevo al botón.");
+          });
+        }
+      } else {
         bgMusic.pause();
         musicBtn.textContent = '🎵';
         musicBtn.style.color = '#d4af37';
-      } else {
-        bgMusic.play();
-        musicBtn.textContent = '🔇';
-        musicBtn.style.color = '#fff';
       }
-      isPlaying = !isPlaying;
     });
 
     // ⏱️ INTRO
