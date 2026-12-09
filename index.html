@@ -183,7 +183,7 @@
     .btn-link { display: block; margin: 15px auto 0; padding: 10px 20px; background: #ff003c; color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.2s; font-family: 'Playfair Display', serif; text-align: center; width: fit-content; }
     .btn-link:hover { background: #d4af37; color: #000; transform: translateY(-2px); }
     
-    /* Estilos para el Minijuego del Día 8 */
+    /* Estilos para los botones del minijuego */
     .btn-juego { 
         display: block; width: 100%; margin: 10px 0; padding: 12px; 
         background: #ff003c; color: white; border: none; border-radius: 5px; 
@@ -274,22 +274,30 @@
         titulo: "Habitación 8 ☕", 
         texto: `
           <div style="text-align: center; padding: 10px;">
-            <p style="font-weight: bold; margin-bottom: 15px; font-size: 1.1rem;">Antes de darte tu sorpresa, respóndeme esto...</p>
-            <p style="margin-bottom: 20px;">¿Qué soy para ti?</p>
-            
-            <button class="btn-juego" onclick="alert('¡Obvio que sí! Y eres la dueña de todo mi corazón. 💖')">A) Un tonto</button>
-            <button class="btn-juego" onclick="alert('¡Obvio que sí! Y eres la dueña de todo mi corazón. 💖')">B) Tu tonto favorito</button>
-            <button class="btn-juego" onclick="alert('¡Obvio que sí! Y eres la dueña de todo mi corazón. 💖')">C) El amor de tu vida</button>
-            
-            <hr style="border-color: #d4af37; margin: 25px 0;">
-            
+            <p style="font-size: 1.05rem; margin-bottom: 15px;">
+              Perdón por olvidar hacer este día, fue un descuido mío. Pero bueno, espero que me perdones y quiero decirte que te lo compensaré, tenlo por seguro amor. 
+            </p>
+            <hr style="border-color: #d4af37; margin: 20px 0;">
             <h3 style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #d4af37; margin-bottom: 10px;">Vale Oficial 🎟️</h3>
-            <p style="font-size: 0.95rem; margin-bottom: 15px;">Perdón por el olvido de ayer, mi amor. Te dejo este vale canjeable por:</p>
-            <p style="font-weight: bold; font-size: 1.1rem; color: #ff003c;">¡Una cita en la pista de patinaje! ⛸️</p>
+            <p style="font-size: 0.95rem; margin-bottom: 15px;">Este vale es canjeable por:</p>
+            <p style="font-weight: bold; font-size: 1.2rem; color: #ff003c;">¡Una cita en la pista de patinaje! ⛸️</p>
+            <p style="font-size: 0.85rem; color: #aaa; margin-top: 15px;">(Válido para cuando tú quieras, mi amor)</p>
           </div>
         ` 
       },
-      9:  { titulo: "Habitación 9 🌙", texto: "Amore mio, espero que estes durmiendo rico, mañana te espera un gran día, descansa mucho." },
+      9: { 
+        titulo: "Habitación 9 🌙", 
+        texto: `
+          <div style="text-align: center; padding: 10px;">
+            <p style="font-weight: bold; margin-bottom: 15px; font-size: 1.1rem;">Antes de dormir, respóndeme esto...</p>
+            <p style="margin-bottom: 20px;">¿Qué soy para ti?</p>
+            
+            <button class="btn-juego" onclick="alert('¡Y tu aunque no quieras vas a ser mi esposa! 😂💍💖')">A) Un tonto</button>
+            <button class="btn-juego" onclick="alert('¡Y tu aunque no quieras vas a ser mi esposa! 😂💍💖')">B) Tu tonto favorito</button>
+            <button class="btn-juego" onclick="alert('¡Y tu aunque no quieras vas a ser mi esposa! 😂💍💖')">C) El amor de tu vida</button>
+          </div>
+        ` 
+      },
       10: { titulo: "Habitación 10 💫", texto: "Pediría más días a tu lado." },
       11: { titulo: "Habitación 11 🧸", texto: "Eres mi lugar favorito en el mundo." },
       12: { titulo: "Habitación 12 🎈", texto: "Recuerda lo mucho que vales." },
