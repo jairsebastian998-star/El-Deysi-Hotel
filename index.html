@@ -182,6 +182,15 @@
     #modal-body img { max-width: 100%; border-radius: 5px; margin-top: 15px; border: 2px solid #d4af37; }
     .btn-link { display: block; margin: 15px auto 0; padding: 10px 20px; background: #ff003c; color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.2s; font-family: 'Playfair Display', serif; text-align: center; width: fit-content; }
     .btn-link:hover { background: #d4af37; color: #000; transform: translateY(-2px); }
+    
+    /* Estilos para el Minijuego del Día 8 */
+    .btn-juego { 
+        display: block; width: 100%; margin: 10px 0; padding: 12px; 
+        background: #ff003c; color: white; border: none; border-radius: 5px; 
+        font-size: 1rem; font-weight: bold; cursor: pointer; 
+        transition: transform 0.2s, background 0.2s; font-family: inherit;
+    }
+    .btn-juego:hover { background: #d4af37; color: #000; transform: scale(1.02); }
   </style>
 </head>
 <body>
@@ -261,8 +270,26 @@
       5: { titulo: "Habitación 5 🌸", texto: "Tienes una sonrisa que ilumina hasta mis días más grises. ✨" },
       6: { titulo: "Habitación 6 🥟", texto: `<div style="text-align: center; padding: 10px;"><p id="instruccion-galleta" style="color: #d4af37; font-weight: bold; margin-bottom: 15px;">Toca el wantán 3 veces para abrirlo 👇</p><div id="galleta-click" style="cursor: pointer; transition: transform 0.1s; user-select: none; display: inline-block;" onclick="romperGalleta()"><img src="wantan.webp" alt="Wantán" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 3px solid #d4af37;"></div><div id="mensaje-fortuna" style="display: none; background: #2a0b12; border: 3px double #d4af37; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 15px; animation: pop 0.5s ease;"><h3 style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #d4af37; margin-bottom: 10px;">Decreto de Amor</h3><p style="font-family: 'Georgia', serif; font-size: 0.95rem; color: #f5e6e8; line-height: 1.6;">Yo, Jair, declaro en este día 6 de diciembre que:<br><br>Eres la mujer más hermosa que han visto mis ojos.<br>Me encanta tu risa y tu forma de ser.<br>Y tengo prohibido dejarte de amar.<br><br><b>Firmado: Tu novio que te ama. 💖</b></p></div></div>` },
       7:  { titulo: "Habitación 7 🎁", texto: "Perdon por la tardanza, pero sigo vivo jajaja, hoy decirte que me dio una ansiedad terrible no poder comunicarme contigo, que me moria por mandarte un mensaje, aunque sabia que no ibas a poder contestar porque tambien tabas trabajando, pero bueno yo toy medio loquito y me gusta cantar casi susurrando y hay una cancion que me gusta mucho y quiero dedicarte, es la cancion que se escucha de fondo, espero te guste amor, No te aparte de mi amada mía." },
-      8:  { titulo: "Habitación 8 ☕", texto: "Contigo hasta un café frío sabe rico." },
-      9:  { titulo: "Habitación 9 🌙", texto: "Pienso en ti antes de dormir." },
+      8: { 
+        titulo: "Habitación 8 ☕", 
+        texto: `
+          <div style="text-align: center; padding: 10px;">
+            <p style="font-weight: bold; margin-bottom: 15px; font-size: 1.1rem;">Antes de darte tu sorpresa, respóndeme esto...</p>
+            <p style="margin-bottom: 20px;">¿Qué soy para ti?</p>
+            
+            <button class="btn-juego" onclick="alert('¡Obvio que sí! Y eres la dueña de todo mi corazón. 💖')">A) Un tonto</button>
+            <button class="btn-juego" onclick="alert('¡Obvio que sí! Y eres la dueña de todo mi corazón. 💖')">B) Tu tonto favorito</button>
+            <button class="btn-juego" onclick="alert('¡Obvio que sí! Y eres la dueña de todo mi corazón. 💖')">C) El amor de tu vida</button>
+            
+            <hr style="border-color: #d4af37; margin: 25px 0;">
+            
+            <h3 style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #d4af37; margin-bottom: 10px;">Vale Oficial 🎟️</h3>
+            <p style="font-size: 0.95rem; margin-bottom: 15px;">Perdón por el olvido de ayer, mi amor. Te dejo este vale canjeable por:</p>
+            <p style="font-weight: bold; font-size: 1.1rem; color: #ff003c;">¡Una cita en la pista de patinaje! ⛸️</p>
+          </div>
+        ` 
+      },
+      9:  { titulo: "Habitación 9 🌙", texto: "Amore mio, espero que estes durmiendo rico, mañana te espera un gran día, descansa mucho." },
       10: { titulo: "Habitación 10 💫", texto: "Pediría más días a tu lado." },
       11: { titulo: "Habitación 11 🧸", texto: "Eres mi lugar favorito en el mundo." },
       12: { titulo: "Habitación 12 🎈", texto: "Recuerda lo mucho que vales." },
